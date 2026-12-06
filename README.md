@@ -195,32 +195,26 @@ There is no client-side router, so no rewrite rules are needed.
 
 ## Google Search Console
 
-The site is already live. To get it into Google Search for **"Shubham Shiddh"**:
+Already set up:
+
+- **Property:** URL prefix `https://shubham-shiddh.onrender.com/`
+- **Verification:** HTML file — `public/google0a57a4608d24e769.html`, which must stay on the site. Do not delete it, or verification will be lost.
+- **Sitemap:** `https://shubham-shiddh.onrender.com/sitemap.xml` submitted, status **Success**.
+
+If you ever need to redo this on a new domain:
 
 1. Sign in to [Google Search Console](https://search.google.com/search-console/) with your Google account.
-2. Add a **URL prefix** property using:
-
-   ```
-   https://shubham-shiddh.onrender.com/
-   ```
-
-   (Use **URL prefix**, not **Domain**, because `onrender.com` DNS is controlled by Render.)
+2. Add a **URL prefix** property using the exact live URL. Use **URL prefix**, not **Domain**, because `onrender.com` DNS is controlled by Render.
 3. Verify ownership with either method Google offers:
    - **HTML tag:** copy the `<meta name="google-site-verification" ...>` tag into the `<head>` of `index.html`, push to GitHub, wait for Render to redeploy, then click **Verify**.
    - **HTML file:** put Google's verification file in `public/`, push, wait for the deploy, then verify.
-4. Open **Sitemaps** and submit:
-
-   ```
-   https://shubham-shiddh.onrender.com/sitemap.xml
-   ```
-
-5. Use **URL Inspection** on `https://shubham-shiddh.onrender.com/` and click **Request indexing**.
+4. Open **Sitemaps** and submit `https://<your-domain>/sitemap.xml`.
+5. Use **URL Inspection** on the homepage and click **Request indexing** (this has a small daily quota, so retry the next day if Google says "Quota Exceeded").
 6. Check **Pages** after a few days to see whether the homepage is indexed.
-7. Add the portfolio link to your **LinkedIn profile**, **GitHub profile/repo homepage**, and anywhere else your name appears. These links help Google connect the name to the site.
 
 This makes the site *eligible* for Google Search. It does **not** guarantee a listing or ranking — Google decides what to crawl and index, and a new personal site can take days to weeks (sometimes longer) to appear.
 
-Also make sure `robots.txt` does not block the site and the canonical URL matches the live domain exactly.
+To strengthen name searches, add the portfolio link to your **LinkedIn profile**, **GitHub profile/repo homepage**, and anywhere else your name appears. Also keep `robots.txt` open and the canonical URL matching the live domain exactly.
 
 ---
 
