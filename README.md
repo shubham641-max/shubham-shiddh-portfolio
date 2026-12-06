@@ -2,7 +2,9 @@
 
 An experimental one-page portfolio for **Shubham Shiddh**, built as an editorial, data-art take on a personal site. Oversized kinetic type, asymmetric project cards, custom SVG data visuals, grain, marquees and a photo rail — all running on React, Vite, Tailwind and Framer Motion.
 
-> **Status:** the site is complete and builds cleanly, but some personal content is intentionally marked as a placeholder. See [What still needs your content](#what-still-needs-your-content).
+**Live:** [https://shubham-shiddh.onrender.com/](https://shubham-shiddh.onrender.com/)
+
+> **Status:** deployed and build-clean. Some personal content is still intentionally marked as a placeholder. See [What still needs your content](#what-still-needs-your-content).
 
 ---
 
@@ -54,7 +56,7 @@ That file controls:
 Search for `TODO` in the project to find every placeholder:
 
 ```bash
-grep -rn "TODO\|\[YEAR\]\|your-domain.com" src index.html public
+grep -rn "TODO\|\[YEAR\]" src index.html public
 ```
 
 ### What still needs your content
@@ -64,7 +66,7 @@ These are deliberately **not invented** — replace them with real details:
 1. **More of your photos.** The hero collage now uses three of your supplied photos (`shubham-main`, `shubham-alt`, `shubham-square`) and the archive opens with one of them. The other four archive frames are still temporary Unsplash stock. Replace them, update the `archive.images` entries, and keep the alts honest.
 2. **Project years and links.** Each project currently shows `YEAR / [YEAR]` and points to your GitHub profile. Add the year and the exact repository URL for each project.
 3. **Project outcomes (optional).** A metric, result or lesson per project would make the cards stronger. Only add what actually happened.
-4. **A final domain.** Replace `https://your-domain.com` everywhere (see below).
+4. **A custom domain (optional).** The live site currently uses `https://shubham-shiddh.onrender.com/`. If you buy a domain later, follow [Set the real domain](#1-set-the-real-domain).
 5. **Optional extras.** Resume link, X/Instagram, a longer bio, or a contact form.
 
 ### Replace the hero photos
@@ -119,17 +121,24 @@ They are loaded with `@font-face` at the top of `src/index.css`. If you swap the
 
 ---
 
-## Before you publish
+## Domain & deployment
 
-### 1. Set the real domain
+The site is currently live at:
 
-Replace the placeholder domain in these files:
+```
+https://shubham-shiddh.onrender.com/
+```
+
+That URL is already set in:
 
 - `index.html` — canonical link, Open Graph/Twitter URLs, JSON-LD `url` and `image`
 - `public/robots.txt` — sitemap URL
 - `public/sitemap.xml` — page URL
+- `src/data/portfolio.js` — `site.url`
 
-A global find-and-replace of `https://your-domain.com` is enough.
+### 1. Change the domain later (optional)
+
+If you buy a custom domain, do a global find-and-replace of `https://shubham-shiddh.onrender.com` with the new URL in the files above, rebuild, and redeploy. Then add the custom domain in Render under **Settings → Custom Domains** and follow Render's DNS instructions.
 
 The social preview image is `public/og-image.png` (1200 × 630). Regenerate or replace it if your positioning changes.
 
@@ -149,17 +158,23 @@ npm run preview
 
 ## Deploy
 
-### Render (recommended — same flow as your wedding site)
+### Render (live setup)
 
-1. Push the `portfolio` folder to a GitHub repository. If you keep it inside a larger repo, remember the subfolder name.
-2. In the [Render dashboard](https://dashboard.render.com/), choose **New → Static Site**.
-3. Connect the repository and branch.
-4. Set:
-   - **Root Directory:** `portfolio` (only if the repo root is the parent folder)
-   - **Build Command:** `npm ci && npm run build`
-   - **Publish Directory:** `dist`
-5. Create the service. Render installs, builds and serves `dist`.
-6. Add a custom domain in **Settings → Custom Domains** if you have one, then point your DNS records as Render instructs.
+The current service is:
+
+- **Repository:** `shubham641-max/shubham-shiddh-portfolio`
+- **Branch:** `main`
+- **Build Command:** `npm ci && npm run build`
+- **Publish Directory:** `dist`
+- **Live URL:** `https://shubham-shiddh.onrender.com/`
+
+Any push to `main` triggers a new deploy. To set up a fresh service:
+
+1. In the [Render dashboard](https://dashboard.render.com/), choose **New → Static Site**.
+2. Connect the repository and branch.
+3. Set the build command and publish directory shown above.
+4. Create the service. Render installs, builds and serves `dist`.
+5. Add a custom domain in **Settings → Custom Domains** if you have one, then point your DNS records as Render instructs.
 
 There is no client-side router, so no rewrite rules are needed.
 
@@ -180,17 +195,30 @@ There is no client-side router, so no rewrite rules are needed.
 
 ## Google Search Console
 
-After the site is live on its final domain:
+The site is already live. To get it into Google Search for **"Shubham Shiddh"**:
 
-1. Go to [Google Search Console](https://search.google.com/search-console/) and add a **Domain** property (recommended) or a **URL prefix** property.
-2. Verify ownership:
-   - **Domain property:** add the DNS TXT record Google gives you at your domain registrar.
-   - **URL prefix:** download the HTML verification file into `public/`, or add the meta tag to `index.html`, redeploy, then verify.
-3. Open **Sitemaps** and submit: `https://your-domain.com/sitemap.xml`.
-4. Use **URL Inspection** on the homepage and choose **Request indexing**.
-5. Check **Pages** after a few days for indexing status.
+1. Sign in to [Google Search Console](https://search.google.com/search-console/) with your Google account.
+2. Add a **URL prefix** property using:
 
-This gets the site *eligible* for Google Search. It does **not** guarantee a listing or ranking — Google decides what to crawl and index, and it can take days to weeks.
+   ```
+   https://shubham-shiddh.onrender.com/
+   ```
+
+   (Use **URL prefix**, not **Domain**, because `onrender.com` DNS is controlled by Render.)
+3. Verify ownership with either method Google offers:
+   - **HTML tag:** copy the `<meta name="google-site-verification" ...>` tag into the `<head>` of `index.html`, push to GitHub, wait for Render to redeploy, then click **Verify**.
+   - **HTML file:** put Google's verification file in `public/`, push, wait for the deploy, then verify.
+4. Open **Sitemaps** and submit:
+
+   ```
+   https://shubham-shiddh.onrender.com/sitemap.xml
+   ```
+
+5. Use **URL Inspection** on `https://shubham-shiddh.onrender.com/` and click **Request indexing**.
+6. Check **Pages** after a few days to see whether the homepage is indexed.
+7. Add the portfolio link to your **LinkedIn profile**, **GitHub profile/repo homepage**, and anywhere else your name appears. These links help Google connect the name to the site.
+
+This makes the site *eligible* for Google Search. It does **not** guarantee a listing or ranking — Google decides what to crawl and index, and a new personal site can take days to weeks (sometimes longer) to appear.
 
 Also make sure `robots.txt` does not block the site and the canonical URL matches the live domain exactly.
 

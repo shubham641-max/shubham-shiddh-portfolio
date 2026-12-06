@@ -17,7 +17,7 @@ export const site = {
   email: "shubhamshiddh@gmail.com",
 
   // TODO: replace with the real domain after deploying.
-  url: "https://your-domain.com",
+  url: "https://shubham-shiddh.onrender.com",
 
   // TODO: replace with exact repository URLs when they are ready.
   github: "https://github.com/shubham641-max",
